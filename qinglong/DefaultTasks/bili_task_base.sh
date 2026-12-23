@@ -557,15 +557,10 @@ install_bilitool() {
         return 1
     fi
 
-    if ! check_jq; then
-        return 1
-    fi
-    if ! latest_tag="$(printf '%s' "$latest_release" | sed 's|.*/tag/||')"; then
-        say_err "无法解析GitHub最新版本信息"
-        return 1
-    fi
-    if [ -z "$latest_tag" ] || [ "$latest_tag" = "null" ]; then
-        say_err "无法从GitHub获取有效的最新版本号"
+    latest_release="${latest_release%/}"
+    latest_tag="${latest_release##*/}"
+    if ! printf '%s' "$latest_tag" | grep -Eq '^v[0-9]'; then
+        say_err "无法解析GitHub最新版本信息：$latest_release"
         return 1
     fi
     say "最新版本：$latest_tag"
