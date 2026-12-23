@@ -84,8 +84,12 @@ printf '%s\n' '#!/usr/bin/env bash' 'printf "%s\n" "$TEST_NOW"' >"$stub_dir/date
 printf '%s\n' '#!/usr/bin/env bash' \
     'set -euo pipefail' \
     'printf "%s\n" "$*" >>"$TEST_CURL_LOG"' \
-    'if [[ "$*" == *api.github.com* ]]; then' \
-    '    printf "{\"tag_name\":\"v2\"}\n"' \
+    'if [[ "$*" == *releases/latest* ]]; then' \
+    '    if [ "${FAIL_MODE:-}" = parse ]; then' \
+    '        printf "https://github.com/test/repo/releases/latest\n"' \
+    '    else' \
+    '        printf "https://github.com/test/repo/releases/tag/v2\n"' \
+    '    fi' \
     '    exit 0' \
     'fi' \
     '[ "$FAIL_MODE" = download ] && exit 1' \
